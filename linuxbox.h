@@ -3,7 +3,8 @@
 
 #include <gtk/gtk.h>
 
-#define CONFIG_FILE "distros.conf"
+#define CONFIG_FILE_LOCAL "distros.conf"
+#define CONFIG_FILE_SYSTEM "/usr/share/linuxbox/distros.conf"
 
 // 主程序结构体
 typedef struct {
@@ -34,5 +35,6 @@ gboolean container_exists(const char *name);
 void refresh_container_list(AppContext *app);
 // 删除容器逻辑
 void delete_container(const char *name, AppContext *app);
+gchar *resolve_config_file(void);
 
 #endif

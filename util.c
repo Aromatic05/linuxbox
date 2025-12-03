@@ -62,3 +62,16 @@ gboolean container_exists(const char *name) {
     g_free(cmd);
     return (status == 0);
 }
+
+gchar *resolve_config_file(void) {
+    const char *local = CONFIG_FILE_LOCAL;
+    const char *system = CONFIG_FILE_SYSTEM;
+
+    if (g_file_test(local, G_FILE_TEST_EXISTS))
+        return g_strdup(local);
+    if (g_file_test(system, G_FILE_TEST_EXISTS))
+        return g_strdup(system);
+
+    // 都不存在时返回本地路径，便于后续创建/写入
+    return g_strdup(local);
+}

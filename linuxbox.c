@@ -80,7 +80,7 @@ static void activate(GtkApplication *gtk_app, gpointer user_data) {
     
     // 加载配置
     app->key_file = g_key_file_new();
-    if (!g_key_file_load_from_file(app->key_file, CONFIG_FILE, G_KEY_FILE_NONE, NULL)) {
+    if (!g_key_file_load_from_file(app->key_file, resolve_config_file(), G_KEY_FILE_NONE, NULL)) {
         g_printerr("⚠️ 无法加载配置文件\n");
     }
 
