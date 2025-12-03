@@ -17,3 +17,9 @@ set(SOURCES
 
 add_executable(linuxbox ${SOURCES})
 target_link_libraries(linuxbox ${GTK4_LIBRARIES})
+
+install(TARGETS linuxbox DESTINATION bin)
+
+install(FILES extra/distros.conf DESTINATION share/linuxbox)
+install(FILES extra/linuxbox.desktop DESTINATION share/applications)
+install(FILES extra/linuxbox.menu DESTINATION /etc/xdg/menus/applications-merged)
