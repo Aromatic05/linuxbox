@@ -174,7 +174,7 @@ static void activate(GtkApplication *gtk_app, gpointer user_data) {
     gtk_widget_set_margin_bottom(expander, 10);
 
     GtkWidget *scrolled_log = gtk_scrolled_window_new();
-    gtk_widget_set_size_request(scrolled_log, -1, 120); // 固定高度
+    gtk_widget_set_size_request(scrolled_log, -1, 250); // 固定高度
     gtk_scrolled_window_set_has_frame(GTK_SCROLLED_WINDOW(scrolled_log), TRUE);
     
     app->textview = gtk_text_view_new();
